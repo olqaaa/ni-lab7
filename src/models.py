@@ -86,8 +86,8 @@ class Bill(BaseModel):
 
 
 class BlacklistEntry(BaseModel):
-    nazwa: str
-    powod: str
+    name: str
+    reason: str
 
     @staticmethod
     def from_json_file(file_path: str) -> List['BlacklistEntry']:
