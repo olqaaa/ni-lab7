@@ -92,7 +92,7 @@ class BlacklistEntry(BaseModel):
     @staticmethod
     def from_json_file(file_path: str) -> List['BlacklistEntry']:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path, 'r', encoding='utf-8') as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of blacklisted tenants"
         return [BlacklistEntry(**entry) for entry in data]
